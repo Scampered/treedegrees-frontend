@@ -2,6 +2,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useLocation } from 'react-router-dom'
 import { MapContainer, TileLayer, Marker, Polyline, Polygon, Popup, Tooltip, useMapEvents, useMap } from 'react-leaflet'
+import { DARK_TILES } from '../utils/mapTiles'
 import L from 'leaflet'
 import { graphApi, lettersApi, friendsApi, groupsApi } from '../api/client'
 import { useAuth } from '../context/AuthContext'
@@ -464,11 +465,7 @@ export default function MapPage() {
         <MapContainer center={[25, 30]} zoom={4} minZoom={2} maxZoom={18}
           style={{ height: '100%', width: '100%' }} worldCopyJump>
 
-          <TileLayer
-            url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-            subdomains="abcd" maxZoom={19}
-          />
+          <TileLayer {...DARK_TILES} />
 
           <ZoomTracker onZoom={setZoom} />
           {flyTarget && <FlyToTarget lat={flyTarget.lat} lng={flyTarget.lng} />}

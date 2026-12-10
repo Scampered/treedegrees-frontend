@@ -1,6 +1,7 @@
 // src/pages/MapPage.jsx
 import { useEffect, useState, useCallback } from 'react'
 import { MapContainer, TileLayer, CircleMarker, Polyline, Popup, useMapEvents } from 'react-leaflet'
+import { DARK_TILES } from '../utils/mapTiles'
 import { graphApi } from '../api/client'
 import { useAuth } from '../context/AuthContext'
 
@@ -132,12 +133,7 @@ export default function MapPage() {
           style={{ height: '100%', width: '100%' }}
           worldCopyJump
         >
-          <TileLayer
-            url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-            subdomains="abcd"
-            maxZoom={19}
-          />
+          <TileLayer {...DARK_TILES} />
 
           <ZoomTracker onZoom={setZoom} />
 

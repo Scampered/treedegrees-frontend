@@ -218,3 +218,8 @@ body::before {
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
   nav.fixed.bottom-0 { padding-bottom: env(safe-area-inset-bottom); }
 }
+
+/* Darkens the light OpenStreetMap tiles (see utils/mapTiles.js) */
+.map-tiles-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
+}

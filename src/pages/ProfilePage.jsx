@@ -4,6 +4,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
 import api, { groveApi, momentsApi } from '../api/client'
+import { tileUrl } from '../utils/mapTiles'
 
 const OWM_KEY = 'bd5e378503939ddaee76f12ad7a97608'
 const JOB_META = {
@@ -102,7 +103,8 @@ function MiniMap({ lat, lng, city, country, onClick }) {
         {tiles.map(({ tx, ty, dx, dy }) => (
           <img
             key={`${tx}-${ty}`}
-            src={`https://a.basemaps.cartocdn.com/dark_all/${zoom}/${tx}/${ty}.png`}
+            src={tileUrl(zoom, tx, ty)}
+            className="map-tiles-dark"
             alt=""
             style={{
               position: 'absolute',
