@@ -6,7 +6,8 @@ import { useTheme } from '../context/ThemeContext'
 import api, { groveApi, momentsApi } from '../api/client'
 import { tileUrl } from '../utils/mapTiles'
 
-const OWM_KEY = 'bd5e378503939ddaee76f12ad7a97608'
+// Set VITE_OWM_KEY in Vercel; without it the profile weather is just skipped
+const OWM_KEY = import.meta.env.VITE_OWM_KEY || ''
 const JOB_META = {
   courier:'🚚 Courier', writer:'✍️ Writer', seed_broker:'🌱 Seed Broker',
   accountant:'📊 Accountant', steward:'🔔 Steward', forecaster:'📡 Forecaster', farmer:'🌾 Farmer'
@@ -34,6 +35,7 @@ const _wxCache = {}
 const _weatherCache = {}
 async function fetchWeatherTheme(city, country) {
   if (!city && !country) return null
+  if (!OWM_KEY) return null
   const key = `${city||''},${country||''}`
   if (_weatherCache[key]) return _weatherCache[key]
   const _key = `${city||''},${country||''}`

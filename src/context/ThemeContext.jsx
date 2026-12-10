@@ -7,7 +7,7 @@ export const useTheme = () => useContext(Ctx)
 const PREF_KEY  = 'td_theme_pref'
 const CACHE_KEY = 'td_weather_cache'
 const CACHE_MS  = 5 * 60 * 1000
-const OWM_KEY   = import.meta.env.VITE_OWM_KEY || 'bd5e378503939ddaee76f12ad7a97608'
+const OWM_KEY   = import.meta.env.VITE_OWM_KEY || ''
 
 // ── Weather ID → theme ────────────────────────────────────────────────────────
 function weatherIdToTheme(id, isDay) {
@@ -84,8 +84,8 @@ async function fetchThemeForLocation(city, country, bust = false) {
     }
   } catch (e) { console.warn('[Theme] wttr.in failed:', e.message) }
 
-  // OWM fallback
-  try {
+  // OWM fallback (only if a key is configured)
+  if (OWM_KEY) try {
     const res = await fetch(
       `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(loc)}&appid=${OWM_KEY}`,
       { signal: AbortSignal.timeout(6000) }
